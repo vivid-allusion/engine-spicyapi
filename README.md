@@ -4,8 +4,8 @@ Engine wrapper for **[SpicyAPI](https://spicyapi.ai)** — the model aggregator 
 `https://api.spicyapi.ai` (image, video, audio and text models from Alibaba,
 ByteDance, Kling, MiniMax, Google, OpenAI and others, behind one key).
 
-Part of the [studiolot](https://github.com/vivid-allusion/studiolot) Generator /
-Engine architecture. Generators (Image Generator, Video Generator) never talk
+Part of Helmer's Transceiver (helmer-transceiver) → Generator → Engine
+architecture. Generators (Image Generator, Video Generator) never talk
 to a provider directly — they call this Engine, which wraps SpicyAPI's
 asynchronous task API behind one uniform interface.
 
@@ -88,9 +88,10 @@ seeded into a Generator's `USER-FILES/02.STANDBY/` filtered by its media type.
 
 The engine is discovered from the directory name (`engine-spicyapi` →
 platform `spicyapi`). The only place a new engine's name is registered is
-`hhc/engine_registry.CORE_ENGINE_PLATFORMS` in
-[f-capacitor](https://github.com/vivid-allusion/f-capacitor); the API key
-variable is `SPICY_API_KEY` (`hhc/constants.PROVIDER_ENV_VAR`).
+`CORE_ENGINE_PLATFORMS` in `hhc/engine_registry.py` in helmer-transceiver;
+the API key variable is `SPICY_API_KEY` (`PROVIDER_ENV_VAR` in
+`hhc/constants.py` there). The Transceiver looks for the Engine in the
+project's `.00_TOOLS/GENERATORS/ENGINES/` first, then the pip package.
 
 ## Documentation snapshot
 

@@ -1,6 +1,6 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the studiolot ecosystem. It wraps
+This repo is an **Engine** in the Helmer ecosystem. It wraps
 **SpicyAPI** (`spicyapi.ai`) — the model aggregator at
 `https://api.spicyapi.ai` — and exposes a uniform interface that Generators
 call.
@@ -12,11 +12,11 @@ unrelated service that shares the name. The docs snapshot repo is named
 ### The layers
 
 ```
-studiolot (TUI) → Generator (script) → **SpicyAPI Engine** → Provider API
+Helmer → Transceiver (helmer-transceiver) → Generator (script) → **SpicyAPI Engine** → Provider API
 ```
 
 Generators (Image Generator, Video Generator) are provider-agnostic. They
-discover this Engine, load it via `engine_loader.py`, and call
+discover this Engine, load it through the Transceiver, and call
 `engine.run(inputs)`. All SpicyAPI-specific logic lives here.
 
 ### Contract (gold parity with engine-replicate)
@@ -34,8 +34,8 @@ discover this Engine, load it via `engine_loader.py`, and call
   invalid profile) and for a local refusal to drop media silently.
 - **`datatypes.py`** defines InputFile, OutputFile, ProgressEvent, EngineError
   — the gold interface, verbatim.
-- **`metadata.py`** is zero-dependency (stdlib only). studiolot imports this
-  (NOT engine.py) to read PROVIDER_NAME for the TUI label.
+- **`metadata.py`** is zero-dependency (stdlib only). the Transceiver imports this
+  (NOT engine.py) to read PROVIDER_NAME.
 - **`endpoints/`** TOMLs are the model catalog, read by the Engine at run time
   (see below).
 - **`profiles/standby/`** holds publishable YAML profiles by category
@@ -91,7 +91,7 @@ python scripts/check_schema_sync.py --models-dir tests/fixtures/models --skip-op
 ```
 
 **The one exemption.** A property whose `x-ui.widget` is `object-list`, `json`
-or `chat-messages` cannot be rendered by the studiolot wizard, which knows only
+or `chat-messages` cannot be rendered by the Helmer wizard, which knows only
 select/integer/number/boolean/text. Such properties are skipped and recorded in
 the TOML as a `# UNRENDERABLE:` comment; the gate checks that the commented set
 is *exactly* the schema's unrenderable set, so the exemption cannot silently
@@ -158,11 +158,13 @@ its own price display.
 ### Engine discovery
 
 - Repo directory: `engine-spicyapi`, Python package: `engine_spicyapi`
-- `engine_loader.py` handles the hyphen→underscore mapping
-- Discovery order: project `ENGINES/` clone first, pip-installed package as
-  fallback. Fleet registration lives in `f-capacitor`
-  (`hhc/engine_registry.CORE_ENGINE_PLATFORMS`); that list is the only place a
-  new engine name is added.
+- The Transceiver's loader handles the hyphen→underscore mapping
+- Discovery order: the project's `.00_TOOLS/GENERATORS/ENGINES/` first (also
+  `~/.config/helmer-transceiver/engines`), pip-installed package as fallback.
+- Fleet registration lives in helmer-transceiver: `CORE_ENGINE_PLATFORMS` in
+  `hhc/engine_registry.py` is the only place a new engine name is added, and
+  the key name `SPICY_API_KEY` is in `PROVIDER_ENV_VAR` in `hhc/constants.py`.
+  The contract is `docs/architecture/ENGINE_CONTRACT.md` there.
 
 ### Source File Map
 
