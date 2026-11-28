@@ -15,7 +15,7 @@ This gate re-derives every fact a TOML claims and fails on any disagreement:
 2. **Coverage** — every property the model accepts is declared: the prompt by
    ``[general] prompt``, media by ``image_url_param`` / ``slots``, everything
    else by a ``[params.*]`` table. Properties whose ``x-ui.widget`` is one the
-   studiolot wizard has no input for (``object-list``, ``json``,
+   Helmer wizard has no input for (``object-list``, ``json``,
    ``chat-messages``) are exempt, and *exactly* that set is exempt.
 3. **No invention** — no TOML may declare a key the model does not accept.
 4. **Shape** — each declared param's type, ``options`` (the enum), ``default``,
@@ -58,7 +58,7 @@ OPENAPI_URL = "https://docs.spicyapi.ai/openapi.yaml"
 CATEGORY_MODALITY = {"IMG": "image", "VID": "video", "TXT": "text", "VISION": "video"}
 CATEGORY_DIRS = {"IMG": "IMG-Models", "VID": "VID-Models", "TXT": "TXT-Models", "VISION": "Vision-Models"}
 
-#: x-ui.widget values the studiolot wizard has no input for. A property that
+#: x-ui.widget values the Helmer wizard has no input for. A property that
 #: carries one is exempt from coverage; the exemption is itself checked.
 UNRENDERABLE_WIDGETS = {"object-list", "json", "chat-messages"}
 MEDIA_WIDGETS = {"upload", "multi-upload"}
