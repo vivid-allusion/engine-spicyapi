@@ -1,6 +1,6 @@
 ## Architecture: Engine SDK Wrapper
 
-This repo is an **Engine** in the Helmer ecosystem. It wraps
+This repo is an **Engine** in the host app's ecosystem. It wraps
 **SpicyAPI** (`spicyapi.ai`) — the model aggregator at
 `https://api.spicyapi.ai` — and exposes a uniform interface that Generators
 call.
@@ -12,7 +12,7 @@ unrelated service that shares the name. The docs snapshot repo is named
 ### The layers
 
 ```
-Helmer → Transceiver (helmer-transceiver) → Generator (script) → **SpicyAPI Engine** → Provider API
+Host app → Transceiver → Generator (script) → **SpicyAPI Engine** → Provider API
 ```
 
 Generators (Image Generator, Video Generator) are provider-agnostic. They
@@ -91,7 +91,7 @@ python scripts/check_schema_sync.py --models-dir tests/fixtures/models --skip-op
 ```
 
 **The one exemption.** A property whose `x-ui.widget` is `object-list`, `json`
-or `chat-messages` cannot be rendered by the Helmer wizard, which knows only
+or `chat-messages` cannot be rendered by the host app's wizard, which knows only
 select/integer/number/boolean/text. Such properties are skipped and recorded in
 the TOML as a `# UNRENDERABLE:` comment; the gate checks that the commented set
 is *exactly* the schema's unrenderable set, so the exemption cannot silently
@@ -161,10 +161,10 @@ its own price display.
 - The Transceiver's loader handles the hyphen→underscore mapping
 - Discovery order: the project's `.00_TOOLS/GENERATORS/ENGINES/` first (also
   `~/.config/helmer-transceiver/engines`), pip-installed package as fallback.
-- Fleet registration lives in helmer-transceiver: `CORE_ENGINE_PLATFORMS` in
+- Fleet registration lives in the Transceiver: `CORE_ENGINE_PLATFORMS` in
   `hhc/engine_registry.py` is the only place a new engine name is added, and
   the key name `SPICY_API_KEY` is in `PROVIDER_ENV_VAR` in `hhc/constants.py`.
-  The contract is `docs/architecture/ENGINE_CONTRACT.md` there.
+  The contract is the Transceiver's engine contract.
 
 ### Source File Map
 
