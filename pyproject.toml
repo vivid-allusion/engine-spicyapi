@@ -3,7 +3,7 @@ name = "engine-spicyapi"
 version = "0.1.0"
 description = "Engine wrapper for SpicyAPI (spicyapi.ai). Uniform interface that the host app's Generators call instead of talking to the provider directly."
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["certifi>=2024.2.2"]
 
 [project.optional-dependencies]
 dev = [

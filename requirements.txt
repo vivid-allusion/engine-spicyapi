@@ -1,2 +1,1 @@
-# No third-party runtime dependencies — SpicyAPI is plain REST and the Engine
-# talks to it with urllib from the standard library.
+certifi>=2024.2.2
